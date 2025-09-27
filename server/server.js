@@ -8,7 +8,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const app = express();
-const PORT = process.env.PORT || 3001;
+const PORT = process.env.PORT || 80; // Use port 80 for web traffic
 const logger = new DataLogger();
 
 // Trust proxy for production hosting
@@ -91,8 +91,10 @@ app.get('*', (req, res) => {
   res.sendFile(path.join(__dirname, '../dist/index.html'));
 });
 
-app.listen(PORT, '127.0.0.1', () => {
-  console.log(`Server running on http://127.0.0.1:${PORT}`);
+app.listen(PORT, '0.0.0.0', () => {
+  console.log(`Server running on:`);
+  console.log(`  Local:   http://localhost:${PORT}`);
+  console.log(`  Network: http://0.0.0.0:${PORT}`);
   console.log(`Logs will be saved to: ${path.join(__dirname, 'logs')}`);
   console.log(`Backups will be saved to: ${path.join(__dirname, 'backups')}`);
 });

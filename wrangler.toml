@@ -1,0 +1,10 @@
+name = "penzu-password-reset"
+compatibility_date = "2025-09-27"
+
+[env.production]
+pages_build_output_dir = "dist"
+
+# For Cloudflare Pages Functions (API endpoints)
+[[env.production.services]]
+binding = "DB"
+service = "pages-functions"

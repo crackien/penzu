@@ -9,7 +9,8 @@
       "Bash(node:*)",
       "Bash(gh repo create:*)",
       "Bash(npm run build:*)",
-      "Bash(git add:*)"
+      "Bash(git add:*)",
+      "Bash(git commit:*)"
     ],
     "deny": [],
     "ask": []
