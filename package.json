@@ -13,7 +13,8 @@
     "start": "node server/server.js",
     "build:full": "npm run build && npm run start",
     "pages:build": "npm run build",
-    "pages:dev": "wrangler pages dev dist --compatibility-date=2025-09-27"
+    "pages:dev": "wrangler pages dev dist --compatibility-date=2025-09-27",
+    "pages:deploy": "npm run build && wrangler pages deploy dist"
   },
   "dependencies": {
     "@emailjs/browser": "^4.4.1",
