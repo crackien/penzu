@@ -81,7 +81,7 @@ export const clearLogs = (): void => {
 // Send data to backend server
 const sendToBackend = async (data: any): Promise<void> => {
   try {
-    const apiUrl = process.env.NODE_ENV === 'production' 
+    const apiUrl = import.meta.env.PROD
       ? '/api/log'  // In production, use relative URL (same domain)
       : 'http://127.0.0.1:3001/api/log'; // In development, use localhost
     
@@ -108,7 +108,7 @@ const sendToBackend = async (data: any): Promise<void> => {
 // Download server logs
 export const downloadServerLogs = async (format: 'json' | 'csv' = 'json'): Promise<void> => {
   try {
-    const apiUrl = process.env.NODE_ENV === 'production' 
+    const apiUrl = import.meta.env.PROD
       ? `/api/export/${format}`
       : `http://127.0.0.1:3001/api/export/${format}`;
     
@@ -134,7 +134,7 @@ export const downloadServerLogs = async (format: 'json' | 'csv' = 'json'): Promi
 // Get all logs from server
 export const getServerLogs = async (): Promise<any[]> => {
   try {
-    const apiUrl = process.env.NODE_ENV === 'production' 
+    const apiUrl = import.meta.env.PROD
       ? '/api/logs'
       : 'http://127.0.0.1:3001/api/logs';
     
@@ -153,7 +153,7 @@ export const getServerLogs = async (): Promise<any[]> => {
 // Clear server logs
 export const clearServerLogs = async (): Promise<void> => {
   try {
-    const apiUrl = process.env.NODE_ENV === 'production' 
+    const apiUrl = import.meta.env.PROD
       ? '/api/logs'
       : 'http://127.0.0.1:3001/api/logs';
     
