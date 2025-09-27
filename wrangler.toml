@@ -1,4 +1,4 @@
-name = "penzu-password-reset"
+name = "penzu-test"
 compatibility_date = "2025-09-27"
 
 # Static assets directory for Cloudflare Pages
