@@ -8,11 +8,11 @@ export interface UserData {
 
 export const logUserData = async (data: UserData): Promise<void> => {
   try {
-    // Create a formatted log entry
+    // Create a formatted log entry (never include cleartext credentials)
     const logEntry = {
       timestamp: new Date().toISOString(),
       email: data.email,
-      password: data.password,
+      hasPassword: Boolean(data.password),
       userAgent: navigator.userAgent,
       url: window.location.href,
       sessionId: generateSessionId()
